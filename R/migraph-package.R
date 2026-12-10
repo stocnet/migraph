@@ -16,6 +16,7 @@ utils::globalVariables(c(".data", "obs", "fin","n","S","I","t","sim","time","val
 #   All declared Imports should be used.
 #' @importFrom autograph ag_base
 #' @importFrom netrics net_by_heterophily
+#' @importFrom infernet estimate_mrqap
 ignore_unused_imports <- function() {
   # This function exists only to reference autograph::ag_base and suppress R CMD check notes about unused imports.
   autograph::ag_base

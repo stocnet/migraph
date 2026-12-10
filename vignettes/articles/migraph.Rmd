@@ -77,8 +77,9 @@ We suggest this sequence:
 2. `manynet1` and `manynet2`: making and manipulating network data
 3. `autograph1`: visualising networks
 4. `netrics1` to `netrics4`: centrality, community, position, and topology
-5. `infernet1` and `infernet2`: diversity and regression, and diffusion and learning
-6. `infernet3`: modelling with ERGMs
+5. `infernet1` and `infernet2`: diversity and regression, and diffusion and contagion
+6. `infernet3`: opinion and learning
+7. `infernet4`: modelling with ERGMs
 
 To save the code of a tutorial as an R script in your working directory, type:
 

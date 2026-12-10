@@ -3,7 +3,6 @@
 S3method(print,migraphSearch)
 S3method(print,migraphVersions)
 S3method(print,over_memb)
-S3method(summary,sienaFit)
 export(extract_tute)
 export(net_regression)
 export(over_membership)
@@ -21,9 +20,6 @@ importFrom(dplyr,
   select,
   tibble
 )
-importFrom(infernet,
-  glance,
-  tidy
-)
+importFrom(infernet,estimate_mrqap)
 importFrom(manynet,to_subgraph)
 importFrom(netrics,net_by_heterophily)
