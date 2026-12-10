@@ -4,12 +4,13 @@
 <url><loc>https://stocnet.github.io/migraph/CONTRIBUTING.html</loc></url>
 <url><loc>https://stocnet.github.io/migraph/LICENSE-text.html</loc></url>
 <url><loc>https://stocnet.github.io/migraph/LICENSE.html</loc></url>
+<url><loc>https://stocnet.github.io/migraph/articles/index.html</loc></url>
+<url><loc>https://stocnet.github.io/migraph/articles/migraph.html</loc></url>
 <url><loc>https://stocnet.github.io/migraph/authors.html</loc></url>
 <url><loc>https://stocnet.github.io/migraph/index.html</loc></url>
 <url><loc>https://stocnet.github.io/migraph/news/index.html</loc></url>
 <url><loc>https://stocnet.github.io/migraph/reference/defunct.html</loc></url>
 <url><loc>https://stocnet.github.io/migraph/reference/index.html</loc></url>
-<url><loc>https://stocnet.github.io/migraph/reference/make_play.html</loc></url>
 <url><loc>https://stocnet.github.io/migraph/reference/measure_over.html</loc></url>
 <url><loc>https://stocnet.github.io/migraph/reference/migraph-package.html</loc></url>
 <url><loc>https://stocnet.github.io/migraph/reference/mpn_bristol.html</loc></url>
@@ -22,11 +23,8 @@
 <url><loc>https://stocnet.github.io/migraph/reference/mpn_ryanair.html</loc></url>
 <url><loc>https://stocnet.github.io/migraph/reference/mpn_senate.html</loc></url>
 <url><loc>https://stocnet.github.io/migraph/reference/mpn_senate112.html</loc></url>
-<url><loc>https://stocnet.github.io/migraph/reference/predict.html</loc></url>
-<url><loc>https://stocnet.github.io/migraph/reference/reexports.html</loc></url>
-<url><loc>https://stocnet.github.io/migraph/reference/regression.html</loc></url>
-<url><loc>https://stocnet.github.io/migraph/reference/test_distributions.html</loc></url>
-<url><loc>https://stocnet.github.io/migraph/reference/tests.html</loc></url>
+<url><loc>https://stocnet.github.io/migraph/reference/table_versions.html</loc></url>
 <url><loc>https://stocnet.github.io/migraph/reference/tutorials.html</loc></url>
+<url><loc>https://stocnet.github.io/migraph/reference/update_versions.html</loc></url>
 </urlset>
 

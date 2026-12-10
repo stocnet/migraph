@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">migraph</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.7.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">2.0.0</span>
       </span>
     </div>
 
@@ -29,8 +29,68 @@
   </a>
 </li>
 <li>
+  <a href="../articles/migraph.html">Get started</a>
+</li>
+<li>
   <a href="../reference/index.html">Function Overview</a>
 </li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Tutorials
+
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu"><li class="dropdown-header">manynet</li>
+    <li>
+      <a href="https://stocnet.github.io/manynet/articles/making-network-data.html" class="external-link">Making Network Data</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/manynet/articles/manipulating-network-data.html" class="external-link">Manipulating Network Data</a>
+    </li>
+    <li class="dropdown-header">autograph</li>
+    <li>
+      <a href="https://stocnet.github.io/autograph/articles/visualising-networks.html" class="external-link">Visualising Networks</a>
+    </li>
+    <li class="dropdown-header">netrics</li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/articles/centrality.html" class="external-link">Centrality</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/articles/community.html" class="external-link">Community</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/articles/position.html" class="external-link">Position</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/articles/topology.html" class="external-link">Topology</a>
+    </li>
+    <li class="dropdown-header">infernet</li>
+    <li>
+      <a href="https://stocnet.github.io/infernet/articles/diversity-and-regression.html" class="external-link">Diversity and Regression</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/infernet/articles/diffusion-and-learning.html" class="external-link">Diffusion and Learning</a>
+    </li>
+  </ul></li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Packages
+
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu"><li>
+      <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/autograph/" class="external-link">autograph</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/" class="external-link">netrics</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a>
+    </li>
+  </ul></li>
 <li>
   <a href="../news/index.html">News</a>
 </li>
@@ -60,15 +120,79 @@
     </div>
 
     <div class="section level2">
-<h2 class="page-header" data-toc-text="1.7.2" id="migraph-172">migraph 1.7.2<a class="anchor" aria-label="anchor" href="#migraph-172"></a></h2>
+<h2 class="page-header" data-toc-text="2.0.0" id="migraph-200">migraph 2.0.0<a class="anchor" aria-label="anchor" href="#migraph-200"></a></h2>
+<div class="section level3">
+<h3 id="package-2-0-0">Package<a class="anchor" aria-label="anchor" href="#package-2-0-0"></a></h3>
+<ul><li>Updated package purpose: to help new users install and learn social network analysis
+<ul><li>Updated title, description, and README to reflect this</li>
+</ul></li>
+<li>Added <a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a> to <code>Depends</code>, so <code><a href="https://stocnet.github.io/migraph/">library(migraph)</a></code> attaches it</li>
+<li>Raised minimum versions of the stocnet dependencies to latest CRAN releases: manynet 2.5.0, autograph 1.3.0, netrics 1.2.0, and infernet 0.7.0</li>
+<li>Removed packages no longer necessary: <a href="https://statnet.org" class="external-link">ergm</a>, <a href="https://generics.r-lib.org" class="external-link">generics</a>, <a href="https://purrr.tidyverse.org/" class="external-link">purrr</a>
+</li>
+<li>Added <code><a href="../reference/update_versions.html">update_versions()</a></code>, which installs newest versions of migraph, manynet, autograph, netrics, and infernet, from CRAN or GitHub, whichever is newer</li>
+<li>Added <code><a href="../reference/table_versions.html">table_versions()</a></code>, which gives a table of the installed, CRAN, and GitHub versions of the migraph packages</li>
+</ul></div>
+<div class="section level3">
+<h3 id="modelling-2-0-0">Modelling<a class="anchor" aria-label="anchor" href="#modelling-2-0-0"></a></h3>
+<ul><li>Moved the tests, the regression, and the diffusion simulations to <a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a>
+<ul><li>Since <a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a> is attached with <a href="https://stocnet.github.io/migraph/">migraph</a>, scripts that use them still work</li>
+<li>
+<code>verbose=</code> is no longer an argument; use <code>options(snet_verbosity = "verbose")</code>
+</li>
+</ul></li>
+<li>Deprecated the functions that were renamed in <a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a>:
+<ul><li>
+<code><a href="../reference/defunct.html">net_regression()</a></code> calls <code><a href="https://stocnet.github.io/infernet/reference/estimate_mrqap.html" class="external-link">infernet::estimate_mrqap()</a></code>, and returns an <code>infernetMrqapFit</code>, which is also a <code>netreg</code>
+</li>
+<li>
+<code><a href="../reference/defunct.html">test_distribution()</a></code> calls <code><a href="https://stocnet.github.io/infernet/reference/test_fit.html" class="external-link">infernet::test_distributions()</a></code>, on two <code>diffs_model</code> objects</li>
+<li>
+<code><a href="../reference/defunct.html">test_fit()</a></code> calls <code><a href="https://stocnet.github.io/infernet/reference/test_fit.html" class="external-link">infernet::test_gof()</a></code>
+</li>
+</ul></li>
+<li>Moved <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> for <code>netlm</code> and <code>netlogit</code> to <a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a>
+</li>
+<li>Moved the <code><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy()</a></code> and <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code> methods to <a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a>
+</li>
+<li>Removed <code>summary.sienaFit()</code>, which replaced <a href="https://www.stats.ox.ac.uk/~snijders/siena/" class="external-link">RSiena</a>’s own <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> method
+<ul><li>Use <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> for <a href="https://www.stats.ox.ac.uk/~snijders/siena/" class="external-link">RSiena</a>’s summary, or <code><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy()</a></code> and <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code> from <a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a>
+</li>
+</ul></li>
+<li>Removed <code>network_reg()</code>, deprecated since 2024</li>
+</ul></div>
+<div class="section level3">
+<h3 id="tutorials-2-0-0">Tutorials<a class="anchor" aria-label="anchor" href="#tutorials-2-0-0"></a></h3>
+<ul><li>Moved the “Diversity and Regression” tutorial to <a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a>, as <code>infernet1</code>
+</li>
+<li>Moved the “Diffusion and Learning” tutorial to <a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a>, as <code>infernet2</code>
+<ul><li>
+<a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a> renamed it “Diffusion and Contagion”, and moved its learning models to a new “Opinion and Learning” tutorial, <code>infernet3</code>
+</li>
+</ul></li>
+<li>Moved the “Modelling with ERGMs” tutorial to <a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a>, as <code>infernet4</code>
+</li>
+<li>Improved <code><a href="../reference/tutorials.html">run_tute()</a></code> and <code><a href="../reference/tutorials.html">extract_tute()</a></code> to look for tutorials in <a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a> too</li>
+<li>Added <code><a href="../reference/tutorials.html">search_tute()</a></code>, which finds a keyword or function in the tutorials of all stocnet packages
+<ul><li>It prints each match, with its section and whether it is in text, an example, an exercise, a hint, a solution, or a quiz</li>
+<li>It returns the name of the tutorial with the most matches, so <code>run_tute(search_tute("brokerage"))</code> opens it</li>
+</ul></li>
+<li>Fixed <code><a href="../reference/tutorials.html">extract_tute()</a></code> not finding tutorials when the stocnet packages are in different libraries</li>
+<li>Improved <code><a href="../reference/tutorials.html">run_tute()</a></code> to call <code><a href="../reference/update_versions.html">update_versions()</a></code> before it runs a tutorial, because <a href="https://rstudio.github.io/learnr/" class="external-link">learnr</a> checks only that a tutorial’s packages are installed, not their versions
+<ul><li>If it installs a newer version, it stops and asks you to restart R before the tutorial</li>
+</ul></li>
+</ul></div>
+</div>
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="1.7.2" id="migraph-172">migraph 1.7.2<small>2026-09-17</small><a class="anchor" aria-label="anchor" href="#migraph-172"></a></h2>
 <div class="section level3">
 <h3 id="package-1-7-2">Package<a class="anchor" aria-label="anchor" href="#package-1-7-2"></a></h3>
 <ul><li>Fixed the attach-time version check so that it no longer leaves stale messages for up to a week</li>
 </ul></div>
 <div class="section level3">
 <h3 id="models-1-7-2">Models<a class="anchor" aria-label="anchor" href="#models-1-7-2"></a></h3>
-<ul><li>Fixed <code><a href="../reference/make_play.html">play_diffusions()</a></code> so that it drops, with a warning, runs where nothing spreads beyond the seed, instead of stopping with “arguments imply differing number of rows”</li>
-<li>Set a seed in the <code><a href="../reference/test_distributions.html">test_fit()</a></code> test so that it does not fail at random</li>
+<ul><li>Fixed <code><a href="https://stocnet.github.io/infernet/reference/play_diffusions.html" class="external-link">play_diffusions()</a></code> so that it drops, with a warning, runs where nothing spreads beyond the seed, instead of stopping with “arguments imply differing number of rows”</li>
+<li>Set a seed in the <code><a href="../reference/defunct.html">test_fit()</a></code> test so that it does not fail at random</li>
 </ul></div>
 <div class="section level3">
 <h3 id="tutorials-1-7-2">Tutorials<a class="anchor" aria-label="anchor" href="#tutorials-1-7-2"></a></h3>
@@ -101,7 +225,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="models-1-7-0">Models<a class="anchor" aria-label="anchor" href="#models-1-7-0"></a></h3>
-<ul><li>Fixed <code><a href="../reference/make_play.html">play_diffusions()</a></code> for <code>stocnet</code> input via initial coercion (re stocnet/manynet#172)</li>
+<ul><li>Fixed <code><a href="https://stocnet.github.io/infernet/reference/play_diffusions.html" class="external-link">play_diffusions()</a></code> for <code>stocnet</code> input via initial coercion (re stocnet/manynet#172)</li>
 </ul></div>
 <div class="section level3">
 <h3 id="data-1-7-0">Data<a class="anchor" aria-label="anchor" href="#data-1-7-0"></a></h3>
@@ -111,7 +235,7 @@
 <li>Merged <code>mpn_cow</code>
 <ul><li>This combines interstate trade and IGO membership into one multilevel network of 116 “states” and 40 “IGOs”, with <code>trade</code> and <code>membership</code> tie layers</li>
 <li>
-<code>mpn_cow_trade</code> and <code>mpn_cow_igo</code> are retained, because <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a> currently reads a network with two named modes as undirected, which symmetrises the trade layer of <code>mpn_cow</code>, and because <code><a href="https://stocnet.github.io/manynet/reference/modif_plexity.html" class="external-link">to_layer()</a></code> does not recover that layer either (stocnet/manynet#170, stocnet/manynet#171)</li>
+<code>mpn_cow_trade</code> and <code>mpn_cow_igo</code> are retained, because <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a> currently reads a network with two named modes as undirected, which symmetrises the trade layer of <code>mpn_cow</code>, and because <code><a href="https://stocnet.github.io/manynet/reference/modif_layers.html" class="external-link">to_layer()</a></code> does not recover that layer either (stocnet/manynet#170, stocnet/manynet#171)</li>
 <li>Fixed <code>mpn_cow_trade</code> missing-data coding from <code>-9</code> (759 cells) to <code>NA</code>
 </li>
 <li>Added a <code>scope</code> node attribute to the IGOs in <code>mpn_cow</code> and <code>mpn_cow_igo</code>, recording whether an organisation is <code>"global"</code> or <code>"regional"</code>
@@ -174,7 +298,7 @@
 <div class="section level3">
 <h3 id="package-1-6-8">Package<a class="anchor" aria-label="anchor" href="#package-1-6-8"></a></h3>
 <ul><li>Replaced all remaining uses of the magrittr pipe <code>%&gt;%</code> with the native pipe <code>|&gt;</code>, in package code, tests, examples, and tutorials
-<ul><li>This fixes the <code><a href="../reference/predict.html">predict()</a></code>, <code><a href="../reference/regression.html">net_regression()</a></code>, and <code>test_*()</code> examples, which still called <code>%&gt;%</code> after the re-export was removed in 1.6.3 and so were relying on <a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a> being attached</li>
+<ul><li>This fixes the <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code>, <code><a href="../reference/defunct.html">net_regression()</a></code>, and <code>test_*()</code> examples, which still called <code>%&gt;%</code> after the re-export was removed in 1.6.3 and so were relying on <a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a> being attached</li>
 <li>
 <code>%&gt;%</code> is no longer imported from <a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a>
 </li>
@@ -183,7 +307,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="models-1-6-8">Models<a class="anchor" aria-label="anchor" href="#models-1-6-8"></a></h3>
-<ul><li>Substantially accelerated <code><a href="../reference/regression.html">net_regression()</a></code> (by about 35x), resolving the CRAN NOTE about the running time of the <code><a href="../reference/predict.html">predict()</a></code> examples
+<ul><li>Substantially accelerated <code><a href="../reference/defunct.html">net_regression()</a></code> (by about 35x), resolving the CRAN NOTE about the running time of the <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> examples
 <ul><li>Permutations now operate directly on the matrices rather than coercing to and from a network object each time, deferring to <code><a href="https://stocnet.github.io/manynet/reference/modif_permutation.html" class="external-link">manynet::to_permuted()</a></code> again once manynet gains a method for matrix input</li>
 <li>Vectorising the matrix list for each fit now uses base operations rather than constructing a data frame</li>
 <li>Results are unchanged: for a given seed, the same permutations are drawn and the same coefficients, test statistics, and p-values are returned</li>
@@ -243,7 +367,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="testing-1-6-3">Testing<a class="anchor" aria-label="anchor" href="#testing-1-6-3"></a></h3>
-<ul><li>Updated diffusion goodness-of-fit logic (<code><a href="../reference/test_distributions.html">test_fit()</a></code>) and its tests to use the newer diffusion representation (notably <code>t</code>)</li>
+<ul><li>Updated diffusion goodness-of-fit logic (<code><a href="../reference/defunct.html">test_fit()</a></code>) and its tests to use the newer diffusion representation (notably <code>t</code>)</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -268,7 +392,7 @@
 <div class="section level3">
 <h3 id="package-1-6-1">Package<a class="anchor" aria-label="anchor" href="#package-1-6-1"></a></h3>
 <ul><li>Fixed logo sizing and location</li>
-<li>Added tests for <code><a href="../reference/predict.html">predict()</a></code> methods</li>
+<li>Added tests for <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> methods</li>
 <li>Added testing for <a href="https://stocnet.github.io/netrics/" class="external-link">netrics</a> tutorials</li>
 </ul></div>
 <div class="section level3">
@@ -281,7 +405,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="testing-1-6-1">Testing<a class="anchor" aria-label="anchor" href="#testing-1-6-1"></a></h3>
-<ul><li>Fixed how <code><a href="../reference/test_distributions.html">test_fit()</a></code> handles diffusion models and non-equal length step results</li>
+<ul><li>Fixed how <code><a href="../reference/defunct.html">test_fit()</a></code> handles diffusion models and non-equal length step results</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -296,9 +420,9 @@
 </ul></div>
 <div class="section level3">
 <h3 id="testing-1-6-0">Testing<a class="anchor" aria-label="anchor" href="#testing-1-6-0"></a></h3>
-<ul><li>Fixed <code><a href="../reference/tests.html">test_permutation()</a></code> to use <code><a href="https://stocnet.github.io/netrics/reference/measure_cohesion.html" class="external-link">netrics::net_by_density()</a></code>
+<ul><li>Fixed <code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_permutation()</a></code> to use <code><a href="https://stocnet.github.io/netrics/reference/measure_cohesion.html" class="external-link">netrics::net_by_density()</a></code>
 </li>
-<li>Fixed <code><a href="../reference/regression.html">net_regression()</a></code> to use <code><a href="https://stocnet.github.io/manynet/reference/modif_permutation.html" class="external-link">manynet::to_permuted()</a></code>
+<li>Fixed <code><a href="../reference/defunct.html">net_regression()</a></code> to use <code><a href="https://stocnet.github.io/manynet/reference/modif_permutation.html" class="external-link">manynet::to_permuted()</a></code>
 </li>
 </ul></div>
 <div class="section level3">
@@ -337,7 +461,7 @@
 <div class="section level3">
 <h3 id="modelling-1-5-5">Modelling<a class="anchor" aria-label="anchor" href="#modelling-1-5-5"></a></h3>
 <ul><li>Added <code><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy()</a></code> and <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code> methods for <code>ergm</code> objects</li>
-<li>Added <code><a href="../reference/predict.html">predict()</a></code> methods for <code>netlm</code> and <code>netlogit</code> objects</li>
+<li>Added <code><a href="https://rdrr.io/r/stats/predict.html" class="external-link">predict()</a></code> methods for <code>netlm</code> and <code>netlogit</code> objects</li>
 </ul></div>
 <div class="section level3">
 <h3 id="tutorials-1-5-5">Tutorials<a class="anchor" aria-label="anchor" href="#tutorials-1-5-5"></a></h3>
@@ -357,8 +481,8 @@
 <p>2025-10-27</p>
 <div class="section level3">
 <h3 id="testing-1-5-3">Testing<a class="anchor" aria-label="anchor" href="#testing-1-5-3"></a></h3>
-<ul><li>Fixed how <code><a href="../reference/tests.html">test_configuration()</a></code> was generating configuration networks</li>
-<li>Added testing for <code><a href="../reference/tests.html">test_configuration()</a></code>
+<ul><li>Fixed how <code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_configuration()</a></code> was generating configuration networks</li>
+<li>Added testing for <code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_configuration()</a></code>
 </li>
 <li>Added testing for <code><a href="../reference/measure_over.html">over_waves()</a></code> and <code><a href="../reference/measure_over.html">over_membership()</a></code>
 </li>
@@ -379,7 +503,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="regression-1-5-2">Regression<a class="anchor" aria-label="anchor" href="#regression-1-5-2"></a></h3>
-<ul><li>Fixed note for <code><a href="../reference/regression.html">net_regression()</a></code> where specification advice was not printed</li>
+<ul><li>Fixed note for <code><a href="../reference/defunct.html">net_regression()</a></code> where specification advice was not printed</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -393,7 +517,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="diffusion-1-5-1">Diffusion<a class="anchor" aria-label="anchor" href="#diffusion-1-5-1"></a></h3>
-<ul><li>Fixed bug in <code><a href="../reference/make_play.html">play_diffusions()</a></code> where it expected diff_model output</li>
+<ul><li>Fixed bug in <code><a href="https://stocnet.github.io/infernet/reference/play_diffusions.html" class="external-link">play_diffusions()</a></code> where it expected diff_model output</li>
 <li>Added print and summary methods for diffusions</li>
 <li>Fixed bug in <code><a href="../reference/measure_over.html">over_waves()</a></code>
 </li>
@@ -415,7 +539,7 @@
 <h3 id="meta-1-5-0">Meta<a class="anchor" aria-label="anchor" href="#meta-1-5-0"></a></h3>
 <ul><li>Moved <code>over_*()</code> functions over from <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a>
 </li>
-<li>Moved <code><a href="../reference/make_play.html">play_diffusions()</a></code> over from <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a>
+<li>Moved <code><a href="https://stocnet.github.io/infernet/reference/play_diffusions.html" class="external-link">play_diffusions()</a></code> over from <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a>
 </li>
 </ul></div>
 <div class="section level3">
@@ -441,7 +565,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="models-1-4-4">Models<a class="anchor" aria-label="anchor" href="#models-1-4-4"></a></h3>
-<ul><li>Updated <code><a href="../reference/regression.html">net_regression()</a></code>
+<ul><li>Updated <code><a href="../reference/defunct.html">net_regression()</a></code>
 <ul><li>It now works (better) with unweighted networks</li>
 <li>Added print methods that combine <code><a href="https://generics.r-lib.org/reference/tidy.html" class="external-link">tidy()</a></code> and <code><a href="https://generics.r-lib.org/reference/glance.html" class="external-link">glance()</a></code>
 </li>
@@ -461,7 +585,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="models-1-4-3">Models<a class="anchor" aria-label="anchor" href="#models-1-4-3"></a></h3>
-<ul><li>Added <code><a href="../reference/tests.html">test_configuration()</a></code>
+<ul><li>Added <code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_configuration()</a></code>
 </li>
 </ul></div>
 <div class="section level3">
@@ -481,7 +605,7 @@
 <ul><li>Updated diversity tutorial
 <ul><li>More elaborate start</li>
 <li>Broader figure widths</li>
-<li>Dropped <code>alter(Discipline)</code> from <code><a href="../reference/regression.html">net_regression()</a></code> call</li>
+<li>Dropped <code>alter(Discipline)</code> from <code><a href="../reference/defunct.html">net_regression()</a></code> call</li>
 </ul></li>
 </ul></div>
 </div>
@@ -495,7 +619,7 @@
 <div class="section level3">
 <h3 id="models-1-4-2">Models<a class="anchor" aria-label="anchor" href="#models-1-4-2"></a></h3>
 <ul><li>
-<code><a href="../reference/tests.html">test_permutation()</a></code> now uses <code><a href="https://stocnet.github.io/manynet/reference/modif_permutation.html" class="external-link">manynet::to_permuted()</a></code> instead of the older <code>manynet::generate_permutation()</code> syntax</li>
+<code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_permutation()</a></code> now uses <code><a href="https://stocnet.github.io/manynet/reference/modif_permutation.html" class="external-link">manynet::to_permuted()</a></code> instead of the older <code>manynet::generate_permutation()</code> syntax</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -513,7 +637,7 @@
 <div class="section level3">
 <h3 id="models-1-4-1">Models<a class="anchor" aria-label="anchor" href="#models-1-4-1"></a></h3>
 <ul><li>
-<code><a href="../reference/defunct.html">network_reg()</a></code> renamed to <code><a href="../reference/regression.html">net_regression()</a></code> for consistency</li>
+<code>network_reg()</code> renamed to <code><a href="../reference/defunct.html">net_regression()</a></code> for consistency</li>
 <li>Refactored several functions to avoid <a href="https://tidyr.tidyverse.org" class="external-link">tidyr</a> dependency for pivoting longer and wider</li>
 </ul></div>
 </div>
@@ -537,18 +661,18 @@
 </ul></div>
 <div class="section level3">
 <h3 id="models-1-4-0">Models<a class="anchor" aria-label="anchor" href="#models-1-4-0"></a></h3>
-<ul><li>Added <code><a href="../reference/test_distributions.html">test_distribution()</a></code> to test whether two vectors/distributions are from the same distribution</li>
+<ul><li>Added <code><a href="../reference/defunct.html">test_distribution()</a></code> to test whether two vectors/distributions are from the same distribution</li>
 <li>
-<code><a href="../reference/defunct.html">test_gof()</a></code> renamed to <code><a href="../reference/test_distributions.html">test_fit()</a></code> to improve readability
+<code><a href="https://stocnet.github.io/infernet/reference/test_fit.html" class="external-link">test_gof()</a></code> renamed to <code><a href="../reference/defunct.html">test_fit()</a></code> to improve readability
 <ul><li>Split tests documentation into two</li>
 <li>
-<code><a href="../reference/test_distributions.html">test_fit()</a></code> no longer measures fit against steps where there is no covariance</li>
+<code><a href="../reference/defunct.html">test_fit()</a></code> no longer measures fit against steps where there is no covariance</li>
 </ul></li>
-<li>Fixed bug in <code><a href="../reference/tests.html">test_random()</a></code> where parameters were passed to <code><a href="https://stocnet.github.io/manynet/reference/make_random.html" class="external-link">manynet::generate_random()</a></code> instead of the original object, which is processed more intuitively within <code><a href="https://stocnet.github.io/manynet/reference/make_random.html" class="external-link">manynet::generate_random()</a></code> (thanks <a href="https://github.com/RWKrause" class="external-link">@RWKrause</a>)</li>
-<li>Corrected that <code><a href="../reference/tests.html">test_random()</a></code> returns results on edge-conditioned uniform graphs, not size</li>
+<li>Fixed bug in <code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_random()</a></code> where parameters were passed to <code><a href="https://stocnet.github.io/manynet/reference/make_random.html" class="external-link">manynet::generate_random()</a></code> instead of the original object, which is processed more intuitively within <code><a href="https://stocnet.github.io/manynet/reference/make_random.html" class="external-link">manynet::generate_random()</a></code> (thanks <a href="https://github.com/RWKrause" class="external-link">@RWKrause</a>)</li>
+<li>Corrected that <code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_random()</a></code> returns results on edge-conditioned uniform graphs, not size</li>
 <li>Reexported <code><a href="https://ggplot2.tidyverse.org/reference/scale_discrete.html" class="external-link">ggplot2::scale_y_discrete()</a></code>
 </li>
-<li>Specification advice in <code><a href="../reference/defunct.html">network_reg()</a></code> now ignores absent ego terms for undirected networks</li>
+<li>Specification advice in <code>network_reg()</code> now ignores absent ego terms for undirected networks</li>
 </ul></div>
 <div class="section level3">
 <h3 id="tutorials-1-4-0">Tutorials<a class="anchor" aria-label="anchor" href="#tutorials-1-4-0"></a></h3>
@@ -627,11 +751,11 @@
 <div class="section level3">
 <h3 id="models-1-3-1">Models<a class="anchor" aria-label="anchor" href="#models-1-3-1"></a></h3>
 <ul><li>
-<code><a href="../reference/tests.html">test_random()</a></code> now reverts future plan on exit</li>
+<code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_random()</a></code> now reverts future plan on exit</li>
 <li>
-<code><a href="../reference/tests.html">test_permutation()</a></code> now reverts future plan on exit</li>
+<code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_permutation()</a></code> now reverts future plan on exit</li>
 <li>
-<code><a href="../reference/defunct.html">network_reg()</a></code> now reverts future plan on exit</li>
+<code>network_reg()</code> now reverts future plan on exit</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -674,10 +798,10 @@
 </ul></div>
 <div class="section level3">
 <h3 id="models-1-3-0">Models<a class="anchor" aria-label="anchor" href="#models-1-3-0"></a></h3>
-<ul><li>Migrated <code>play_*()</code> functions to <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a>, including <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_diffusion()</a></code> and the diffusion tutorial</li>
-<li>Added specification advice to <code><a href="../reference/defunct.html">network_reg()</a></code> so that specifications that include a ‘sim’ or ‘same’ effect for a variable are encouraged to also include more elementary ‘ego’ and ‘alter’ effects</li>
+<ul><li>Migrated <code>play_*()</code> functions to <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a>, including <code><a href="https://stocnet.github.io/manynet/reference/make_play.html" class="external-link">as_diffusion()</a></code> and the diffusion tutorial</li>
+<li>Added specification advice to <code>network_reg()</code> so that specifications that include a ‘sim’ or ‘same’ effect for a variable are encouraged to also include more elementary ‘ego’ and ‘alter’ effects</li>
 <li>
-<code><a href="../reference/defunct.html">network_reg()</a></code> now ignores the LHS of the formula for uniplex networks</li>
+<code>network_reg()</code> now ignores the LHS of the formula for uniplex networks</li>
 </ul></div>
 </div>
     <div class="section level2">
@@ -748,8 +872,8 @@
 </ul></div>
 <div class="section level3">
 <h3 id="models-1-1-9">Models<a class="anchor" aria-label="anchor" href="#models-1-1-9"></a></h3>
-<ul><li>Added <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_diffusion()</a></code> function to convert a diffusion event table into a <code>diff_model</code> object.</li>
-<li>Added <code><a href="../reference/defunct.html">test_gof()</a></code> function for testing goodness-of-fit in diffusion models.</li>
+<ul><li>Added <code><a href="https://stocnet.github.io/manynet/reference/make_play.html" class="external-link">as_diffusion()</a></code> function to convert a diffusion event table into a <code>diff_model</code> object.</li>
+<li>Added <code><a href="https://stocnet.github.io/infernet/reference/test_fit.html" class="external-link">test_gof()</a></code> function for testing goodness-of-fit in diffusion models.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="tutorials-1-1-9">Tutorials<a class="anchor" aria-label="anchor" href="#tutorials-1-1-9"></a></h3>
@@ -803,7 +927,7 @@
 <div class="section level3">
 <h3 id="models-1-1-7">Models<a class="anchor" aria-label="anchor" href="#models-1-1-7"></a></h3>
 <ul><li>Added ‘minimising’ distance option for segregation model choice.</li>
-<li>Changed ‘satisficing’ option in <code><a href="https://stocnet.github.io/manynet/reference/make_learning.html" class="external-link">play_segregation()</a></code> to sample randomly from those unoccupied options less than the desired threshold.</li>
+<li>Changed ‘satisficing’ option in <code><a href="https://stocnet.github.io/manynet/reference/defunct.html" class="external-link">play_segregation()</a></code> to sample randomly from those unoccupied options less than the desired threshold.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="tutorials-1-1-7">Tutorials<a class="anchor" aria-label="anchor" href="#tutorials-1-1-7"></a></h3>
@@ -966,7 +1090,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="models-1-0-1">Models<a class="anchor" aria-label="anchor" href="#models-1-0-1"></a></h3>
-<ul><li>Fixed <a href="https://github.com/stocnet/migraph/issues/272" class="external-link">#272</a> by making <code><a href="../reference/tests.html">test_random()</a></code> and <code><a href="../reference/tests.html">test_permutation()</a></code> rely on graph dimensions rather than graph order (thank you finding this <a href="https://github.com/rabenton" class="external-link">@rabenton</a>)</li>
+<ul><li>Fixed <a href="https://github.com/stocnet/migraph/issues/272" class="external-link">#272</a> by making <code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_random()</a></code> and <code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_permutation()</a></code> rely on graph dimensions rather than graph order (thank you finding this <a href="https://github.com/rabenton" class="external-link">@rabenton</a>)</li>
 </ul></div>
 <div class="section level3">
 <h3 id="tutorials-1-0-1">Tutorials<a class="anchor" aria-label="anchor" href="#tutorials-1-0-1"></a></h3>
@@ -988,7 +1112,7 @@
 </li>
 <li>All <code>add_*()</code> and <code>join_*()</code> functions are now in <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a>
 </li>
-<li>Functions that grab metadata from network objects, e.g. <code><a href="https://stocnet.github.io/manynet/reference/defunct.html" class="external-link">network_nodes()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/measure_attributes_nodes.html" class="external-link">node_names()</a></code>, and <code><a href="https://stocnet.github.io/manynet/reference/measure_attributes_ties.html" class="external-link">tie_weights()</a></code>, are now in <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a>
+<li>Functions that grab metadata from network objects, e.g. <code>network_nodes()</code>, <code><a href="https://stocnet.github.io/manynet/reference/measure_attributes_nodes.html" class="external-link">node_names()</a></code>, and <code><a href="https://stocnet.github.io/manynet/reference/measure_attributes_values.html" class="external-link">tie_weights()</a></code>, are now in <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a>
 </li>
 <li>All <code>autograph*()</code> functions are now in <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a>
 </li>
@@ -1026,7 +1150,7 @@
 <h3 id="models-1-0-0">Models<a class="anchor" aria-label="anchor" href="#models-1-0-0"></a></h3>
 <ul><li>
 <code><a href="https://stocnet.github.io/netrics/reference/method_kselect.html" class="external-link">k_strict()</a></code>, <code><a href="https://stocnet.github.io/netrics/reference/method_kselect.html" class="external-link">k_elbow()</a></code> and <code><a href="https://stocnet.github.io/netrics/reference/method_kselect.html" class="external-link">k_silhouette()</a></code> are now exported and documented</li>
-<li>Added <code><a href="https://stocnet.github.io/manynet/reference/make_learning.html" class="external-link">play_segregation()</a></code> for playing Schelling segregation models with various parameters</li>
+<li>Added <code><a href="https://stocnet.github.io/manynet/reference/defunct.html" class="external-link">play_segregation()</a></code> for playing Schelling segregation models with various parameters</li>
 <li>Fixed some <code>diff_model</code> and <code>diffs_model</code> plotting irregularities</li>
 <li>Fixed bug in how merges were constructed as a distance matrix in <code><a href="https://stocnet.github.io/netrics/reference/method_cluster.html" class="external-link">cluster_concor()</a></code>
 </li>
@@ -1055,7 +1179,7 @@
 <ul><li>Added list method for <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_tidygraph()</a></code> for merging nodelists and edgelists
 <ul><li>Note that a named list is expected, with names “nodes” and “ties”</li>
 </ul></li>
-<li>Added igraph method for <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_siena()</a></code>
+<li>Added igraph method for <code><a href="https://stocnet.github.io/manynet/reference/coerce_stocnet.html" class="external-link">as_siena()</a></code>
 <ul><li>Note that this is a WIP proof of concept, and will currently only create the DV</li>
 </ul></li>
 </ul></div>
@@ -1121,20 +1245,20 @@
 <li>“thresholds” can now be proportions, in which case they are interpreted as complex</li>
 <li>“seeds” is now 1 by default</li>
 </ul></li>
-<li>Added <code><a href="../reference/make_play.html">play_diffusions()</a></code> for running a diffusion model multiple times
+<li>Added <code><a href="https://stocnet.github.io/infernet/reference/play_diffusions.html" class="external-link">play_diffusions()</a></code> for running a diffusion model multiple times
 <ul><li>Note for accelerating documentation and tutorials, this is 5 by default, but for publication quality results this should be increased</li>
 <li>A print method tabulates the compartment sums per step per simulation</li>
 <li>A summary method tabulates the steps until complete infection (or recovery) for each simulation</li>
 <li>A plot method visualises the loess for each compartment across all simulations</li>
 <li>Note that this function uses <a href="https://github.com/futureverse/furrr" class="external-link">furrr</a> and so a multicore or multisession strategy can be used for parallelisation (but this only makes sense for many simulations)</li>
 </ul></li>
-<li>Added <code><a href="https://stocnet.github.io/manynet/reference/make_learning.html" class="external-link">play_learning()</a></code> for running a DeGroot learning model
+<li>Added <code><a href="https://stocnet.github.io/manynet/reference/defunct.html" class="external-link">play_learning()</a></code> for running a DeGroot learning model
 <ul><li>A print method tabulates nodes beliefs at each step</li>
 <li>A summary method informs how many steps it took until convergence or whether there was no convergence after <em>t</em> steps</li>
 <li>A plot method visualises the belief trajectories for each node</li>
 </ul></li>
 <li>
-<code><a href="../reference/defunct.html">network_reg()</a></code> now declares the reference category for nominal variables</li>
+<code>network_reg()</code> now declares the reference category for nominal variables</li>
 </ul></div>
 <div class="section level3">
 <h3 id="mapping-0-13-0">Mapping<a class="anchor" aria-label="anchor" href="#mapping-0-13-0"></a></h3>
@@ -1276,7 +1400,7 @@
 <h3 id="manipulations-0-12-1">Manipulations<a class="anchor" aria-label="anchor" href="#manipulations-0-12-1"></a></h3>
 <ul><li>
 <code><a href="https://stocnet.github.io/manynet/reference/modif_levels.html" class="external-link">to_twomode()</a></code> now returns an undirected network</li>
-<li>Added <code><a href="https://stocnet.github.io/manynet/reference/modif_plexity.html" class="external-link">to_anti()</a></code> for obtaining the complement of the given network
+<li>Added <code><a href="https://stocnet.github.io/manynet/reference/modif_loops.html" class="external-link">to_anti()</a></code> for obtaining the complement of the given network
 <ul><li>Note that unlike the implementation in <a href="https://r.igraph.org/" class="external-link">igraph</a>, this respects two-mode constructions</li>
 </ul></li>
 </ul></div>
@@ -1367,8 +1491,8 @@
 <h3 id="manipulation-0-11-0">Manipulation<a class="anchor" aria-label="anchor" href="#manipulation-0-11-0"></a></h3>
 <ul><li>Added <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_graphAM()</a></code> methods for all migraph-consistent object classes so <code>{Rgraphviz}</code> can be used effectively</li>
 <li>Added <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_igraph()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_tidygraph()</a></code>, and <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_network()</a></code> methods for <a href="https://www.stats.ox.ac.uk/~snijders/siena/" class="external-link">RSiena</a> sienaData objects (thanks <a href="https://github.com/JaelTan" class="external-link">@JaelTan</a>, closed <a href="https://github.com/stocnet/migraph/issues/94" class="external-link">#94</a>)</li>
-<li>Added <code><a href="https://stocnet.github.io/manynet/reference/coerce_list.html" class="external-link">as_edgelist()</a></code> and <code><a href="https://stocnet.github.io/manynet/reference/coerce_list.html" class="external-link">as_matrix()</a></code> methods for <code>network.goldfish</code> class objects</li>
-<li>The <code>"twomode"</code> argument in <code><a href="https://stocnet.github.io/manynet/reference/coerce_list.html" class="external-link">as_matrix()</a></code> is now <code>NULL</code> by default, allowing both one-mode and two-mode coercion</li>
+<li>Added <code><a href="https://stocnet.github.io/manynet/reference/coerce_list.html" class="external-link">as_edgelist()</a></code> and <code><a href="https://stocnet.github.io/manynet/reference/coerce_matrix.html" class="external-link">as_matrix()</a></code> methods for <code>network.goldfish</code> class objects</li>
+<li>The <code>"twomode"</code> argument in <code><a href="https://stocnet.github.io/manynet/reference/coerce_matrix.html" class="external-link">as_matrix()</a></code> is now <code>NULL</code> by default, allowing both one-mode and two-mode coercion</li>
 <li>
 <code><a href="https://stocnet.github.io/manynet/reference/modif_project.html" class="external-link">to_mode1()</a></code> and <code><a href="https://stocnet.github.io/manynet/reference/modif_project.html" class="external-link">to_mode2()</a></code> now take an extra argument to produce weighted projections by different “similarity” measures
 <ul><li>“count” (the default) returns a raw count of the coincidence of nodes in the specified mode with nodes of the other mode</li>
@@ -1389,11 +1513,11 @@
 <code><a href="https://stocnet.github.io/manynet/reference/defunct.html" class="external-link">to_blocks()</a></code>, <code>to_subgraph()</code>, and <code><a href="https://stocnet.github.io/manynet/reference/defunct.html" class="external-link">to_ties()</a></code> are now S3 methods, returning objects of the same class as given</li>
 <li>Added <code><a href="https://stocnet.github.io/manynet/reference/modif_levels.html" class="external-link">to_onemode()</a></code> method for matrices</li>
 <li>Added <code><a href="https://stocnet.github.io/manynet/reference/modif_levels.html" class="external-link">to_twomode()</a></code> methods for igraph, tidygraph, and network</li>
-<li>Added network methods for <code><a href="https://stocnet.github.io/manynet/reference/modif_labels.html" class="external-link">to_named()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/modif_direction.html" class="external-link">to_redirected()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/modif_plexity.html" class="external-link">to_uniplex()</a></code>, and <code><a href="https://stocnet.github.io/manynet/reference/modif_weight.html" class="external-link">to_unsigned()</a></code>
+<li>Added network methods for <code><a href="https://stocnet.github.io/manynet/reference/modif_labels.html" class="external-link">to_named()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/modif_direction.html" class="external-link">to_redirected()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/defunct.html" class="external-link">to_uniplex()</a></code>, and <code><a href="https://stocnet.github.io/manynet/reference/modif_weight.html" class="external-link">to_unsigned()</a></code>
 </li>
-<li>Added edgelist methods for <code><a href="https://stocnet.github.io/manynet/reference/modif_direction.html" class="external-link">to_undirected()</a></code> and <code><a href="https://stocnet.github.io/manynet/reference/modif_plexity.html" class="external-link">to_uniplex()</a></code>
+<li>Added edgelist methods for <code><a href="https://stocnet.github.io/manynet/reference/modif_direction.html" class="external-link">to_undirected()</a></code> and <code><a href="https://stocnet.github.io/manynet/reference/defunct.html" class="external-link">to_uniplex()</a></code>
 </li>
-<li>Added matrix method for <code><a href="https://stocnet.github.io/manynet/reference/modif_plexity.html" class="external-link">to_uniplex()</a></code>
+<li>Added matrix method for <code><a href="https://stocnet.github.io/manynet/reference/defunct.html" class="external-link">to_uniplex()</a></code>
 </li>
 </ul></li>
 <li>Fixed bug where <code><a href="https://stocnet.github.io/manynet/reference/modif_weight.html" class="external-link">to_unweighted()</a></code> didn’t respect the “threshold” specified</li>
@@ -1417,9 +1541,9 @@
 </ul></div>
 <div class="section level3">
 <h3 id="models-0-11-0">Models<a class="anchor" aria-label="anchor" href="#models-0-11-0"></a></h3>
-<ul><li>Added “tertius” effect for <code><a href="../reference/defunct.html">network_reg()</a></code>
+<ul><li>Added “tertius” effect for <code>network_reg()</code>
 </li>
-<li>“ego” and “alter” effects now work better for two-mode networks in <code><a href="../reference/defunct.html">network_reg()</a></code>
+<li>“ego” and “alter” effects now work better for two-mode networks in <code>network_reg()</code>
 </li>
 </ul></div>
 <div class="section level3">
@@ -1561,7 +1685,7 @@
 <h3 id="making-0-10-0">Making<a class="anchor" aria-label="anchor" href="#making-0-10-0"></a></h3>
 <ul><li>All <code>create_</code> and <code>generate_</code> functions now:
 <ul><li>work when <code>n</code> passed an existing network</li>
-<li>work with two-mode networks, including <code><a href="https://stocnet.github.io/manynet/reference/make_create.html" class="external-link">create_tree()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/make_stochastic.html" class="external-link">generate_smallworld()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/make_stochastic.html" class="external-link">generate_scalefree()</a></code>
+<li>work with two-mode networks, including <code><a href="https://stocnet.github.io/manynet/reference/make_create.html" class="external-link">create_tree()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/make_groups.html" class="external-link">generate_smallworld()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/make_growth.html" class="external-link">generate_scalefree()</a></code>
 </li>
 <li>return undirected network by default</li>
 </ul></li>
@@ -1825,9 +1949,9 @@
 <code>as_matrix.igraph()</code> now better handles edge signs</li>
 </ul></li>
 <li>Pivoted to S3 methods for most manipulation functions for better dispatching and performance
-<ul><li>Added matrix, data.frame, network, igraph, and tbl_graph methods for <code><a href="https://stocnet.github.io/manynet/reference/mark_format_node.html" class="external-link">is_twomode()</a></code>, <code>is_directed()</code>, <code>is_weighted()</code>, <code><a href="https://stocnet.github.io/manynet/reference/mark_format_node.html" class="external-link">is_labelled()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/mark_format_tie.html" class="external-link">is_signed()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/mark_format_tie.html" class="external-link">is_multiplex()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/mark_format_tie.html" class="external-link">is_complex()</a></code>, and <code><a href="https://stocnet.github.io/manynet/reference/mark_is.html" class="external-link">is_graph()</a></code>
+<ul><li>Added matrix, data.frame, network, igraph, and tbl_graph methods for <code><a href="https://stocnet.github.io/manynet/reference/mark_format_node.html" class="external-link">is_twomode()</a></code>, <code>is_directed()</code>, <code>is_weighted()</code>, <code><a href="https://stocnet.github.io/manynet/reference/mark_format_node.html" class="external-link">is_labelled()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/mark_format_tie.html" class="external-link">is_signed()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/mark_format_tie.html" class="external-link">is_multiplex()</a></code>, <code><a href="https://stocnet.github.io/manynet/reference/defunct.html" class="external-link">is_complex()</a></code>, and <code><a href="https://stocnet.github.io/manynet/reference/mark_is.html" class="external-link">is_graph()</a></code>
 </li>
-<li>Added data.frame methods for <code><a href="https://stocnet.github.io/manynet/reference/coerce_list.html" class="external-link">as_edgelist()</a></code>, and <code><a href="https://stocnet.github.io/manynet/reference/modif_weight.html" class="external-link">to_unweighted()</a></code>, and improved the data.frame method for <code><a href="https://stocnet.github.io/manynet/reference/coerce_list.html" class="external-link">as_matrix()</a></code>
+<li>Added data.frame methods for <code><a href="https://stocnet.github.io/manynet/reference/coerce_list.html" class="external-link">as_edgelist()</a></code>, and <code><a href="https://stocnet.github.io/manynet/reference/modif_weight.html" class="external-link">to_unweighted()</a></code>, and improved the data.frame method for <code><a href="https://stocnet.github.io/manynet/reference/coerce_matrix.html" class="external-link">as_matrix()</a></code>
 </li>
 <li>Added data.frame and matrix methods for <code><a href="https://stocnet.github.io/manynet/reference/modif_labels.html" class="external-link">to_named()</a></code> and <code><a href="https://stocnet.github.io/manynet/reference/modif_weight.html" class="external-link">to_unsigned()</a></code>
 </li>
@@ -1882,21 +2006,21 @@
 </ul></div>
 <div class="section level3">
 <h3 id="models-0-9-0">Models<a class="anchor" aria-label="anchor" href="#models-0-9-0"></a></h3>
-<ul><li>Extended <code><a href="../reference/defunct.html">network_reg()</a></code>’s formula-based system
+<ul><li>Extended <code>network_reg()</code>’s formula-based system
 <ul><li>
-<code><a href="../reference/defunct.html">network_reg()</a></code> can now handle binary and multiple categorical variables (factors and characters, closed <a href="https://github.com/stocnet/migraph/issues/211" class="external-link">#211</a>);</li>
+<code>network_reg()</code> can now handle binary and multiple categorical variables (factors and characters, closed <a href="https://github.com/stocnet/migraph/issues/211" class="external-link">#211</a>);</li>
 <li>
-<code><a href="../reference/defunct.html">network_reg()</a></code> can now manage interactions specified in the common syntax; <code>var1 * var2</code> expands to <code>var1 + var2 + var1:var2</code> (closed <a href="https://github.com/stocnet/migraph/issues/163" class="external-link">#163</a>)</li>
+<code>network_reg()</code> can now manage interactions specified in the common syntax; <code>var1 * var2</code> expands to <code>var1 + var2 + var1:var2</code> (closed <a href="https://github.com/stocnet/migraph/issues/163" class="external-link">#163</a>)</li>
 <li>
 <code><a href="https://rdrr.io/r/stats/dist.html" class="external-link">dist()</a></code> and <code>sim()</code> effects have been added (closed <a href="https://github.com/stocnet/migraph/issues/207" class="external-link">#207</a>)</li>
 </ul></li>
 <li>
-<code><a href="../reference/defunct.html">network_reg()</a></code> now employs logistic regression to estimate a binary outcome and linear regression to estimate a continuous outcome (closed <a href="https://github.com/stocnet/migraph/issues/184" class="external-link">#184</a>)</li>
+<code>network_reg()</code> now employs logistic regression to estimate a binary outcome and linear regression to estimate a continuous outcome (closed <a href="https://github.com/stocnet/migraph/issues/184" class="external-link">#184</a>)</li>
 <li>
-<code><a href="../reference/defunct.html">network_reg()</a></code> now uses Dekker et al’s semi-partialling procedure by default for multivariate specifications (closed <a href="https://github.com/stocnet/migraph/issues/206" class="external-link">#206</a>), defaulting to <em>y</em>-permutations in the case of a single predictor (closed <a href="https://github.com/stocnet/migraph/issues/208" class="external-link">#208</a>)</li>
+<code>network_reg()</code> now uses Dekker et al’s semi-partialling procedure by default for multivariate specifications (closed <a href="https://github.com/stocnet/migraph/issues/206" class="external-link">#206</a>), defaulting to <em>y</em>-permutations in the case of a single predictor (closed <a href="https://github.com/stocnet/migraph/issues/208" class="external-link">#208</a>)</li>
 <li>Added parallelisation to Monte Carlo based tests
-<ul><li>Refactored <code><a href="../reference/defunct.html">network_reg()</a></code>, relying on <a href="https://github.com/futureverse/furrr" class="external-link">furrr</a> for potential parallelisation and <a href="https://progressr.futureverse.org" class="external-link">progressr</a> for progress reports (closed <a href="https://github.com/stocnet/migraph/issues/185" class="external-link">#185</a>, <a href="https://github.com/stocnet/migraph/issues/186" class="external-link">#186</a>)</li>
-<li>Refactored <code><a href="../reference/tests.html">test_random()</a></code> and <code><a href="../reference/tests.html">test_permutation()</a></code>, relying on <a href="https://github.com/futureverse/furrr" class="external-link">furrr</a> for potential parallelisation and <a href="https://progressr.futureverse.org" class="external-link">progressr</a> for progress reports; note that <code>nSim</code> argument now <code>times</code> (closed <a href="https://github.com/stocnet/migraph/issues/199" class="external-link">#199</a>)</li>
+<ul><li>Refactored <code>network_reg()</code>, relying on <a href="https://github.com/futureverse/furrr" class="external-link">furrr</a> for potential parallelisation and <a href="https://progressr.futureverse.org" class="external-link">progressr</a> for progress reports (closed <a href="https://github.com/stocnet/migraph/issues/185" class="external-link">#185</a>, <a href="https://github.com/stocnet/migraph/issues/186" class="external-link">#186</a>)</li>
+<li>Refactored <code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_random()</a></code> and <code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_permutation()</a></code>, relying on <a href="https://github.com/futureverse/furrr" class="external-link">furrr</a> for potential parallelisation and <a href="https://progressr.futureverse.org" class="external-link">progressr</a> for progress reports; note that <code>nSim</code> argument now <code>times</code> (closed <a href="https://github.com/stocnet/migraph/issues/199" class="external-link">#199</a>)</li>
 </ul></li>
 <li>Added <a href="https://broom.tidymodels.org/" class="external-link">broom</a> S3 methods for <code>netlm</code> and <code>netlogit</code> class objects (closed <a href="https://github.com/stocnet/migraph/issues/183" class="external-link">#183</a>)
 <ul><li>
@@ -2039,7 +2163,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="modelling-0-8-9">Modelling<a class="anchor" aria-label="anchor" href="#modelling-0-8-9"></a></h3>
-<ul><li>Fixed <code><a href="../reference/defunct.html">network_reg()</a></code> example</li>
+<ul><li>Fixed <code>network_reg()</code> example</li>
 </ul></div>
 <div class="section level3">
 <h3 id="visualisation-0-8-9">Visualisation<a class="anchor" aria-label="anchor" href="#visualisation-0-8-9"></a></h3>
@@ -2060,13 +2184,13 @@
 </ul></div>
 <div class="section level3">
 <h3 id="manipulation-0-8-8">Manipulation<a class="anchor" aria-label="anchor" href="#manipulation-0-8-8"></a></h3>
-<ul><li>The <code><a href="https://stocnet.github.io/manynet/reference/coerce_list.html" class="external-link">as_matrix()</a></code> method for networks now works with two-mode and weighted networks</li>
+<ul><li>The <code><a href="https://stocnet.github.io/manynet/reference/coerce_matrix.html" class="external-link">as_matrix()</a></code> method for networks now works with two-mode and weighted networks</li>
 <li>The <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_igraph()</a></code> method for matrices now checks for weights independently of coercion</li>
 <li>The <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_igraph()</a></code> method for networks now works with two-mode and weighted networks</li>
 <li>The <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_network()</a></code> method for matrices now works with two-mode and weighted networks</li>
 <li>The <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_network()</a></code> method for edgelists, igraph, and tidygraphs now works with weighted networks</li>
 <li>Added <code><a href="https://stocnet.github.io/manynet/reference/modif_labels.html" class="external-link">to_unnamed()</a></code> method for edge lists</li>
-<li>Added <code><a href="https://stocnet.github.io/manynet/reference/modif_plexity.html" class="external-link">to_simplex()</a></code> method for matrices</li>
+<li>Added <code><a href="https://stocnet.github.io/manynet/reference/defunct.html" class="external-link">to_simplex()</a></code> method for matrices</li>
 <li>Added <code>to_main_component()</code> method for networks</li>
 <li>Added <code><a href="https://stocnet.github.io/manynet/reference/modif_levels.html" class="external-link">to_multilevel()</a></code> method for matrices</li>
 <li>
@@ -2079,13 +2203,13 @@
 </ul></div>
 <div class="section level3">
 <h3 id="modelling-0-8-8">Modelling<a class="anchor" aria-label="anchor" href="#modelling-0-8-8"></a></h3>
-<ul><li>Fixed one-mode bug with <code>generate_permutation()</code> and thus <code><a href="../reference/tests.html">test_permutation()</a></code>
+<ul><li>Fixed one-mode bug with <code>generate_permutation()</code> and thus <code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_permutation()</a></code>
 </li>
-<li>Renamed <code>netlm()</code> to <code><a href="../reference/defunct.html">network_reg()</a></code> to avoid frustrating conflicts
+<li>Renamed <code>netlm()</code> to <code>network_reg()</code> to avoid frustrating conflicts
 <ul><li>
-<code><a href="../reference/defunct.html">network_reg()</a></code> now accepts migraph-consistent objects</li>
+<code>network_reg()</code> now accepts migraph-consistent objects</li>
 <li>
-<code><a href="../reference/defunct.html">network_reg()</a></code> now accepts formula terms such as <code>ego()</code>, <code>alter()</code>, and <code>same()</code>
+<code>network_reg()</code> now accepts formula terms such as <code>ego()</code>, <code>alter()</code>, and <code>same()</code>
 </li>
 </ul></li>
 </ul></div>
@@ -2114,7 +2238,7 @@
 </li>
 <li>Closed <a href="https://github.com/stocnet/migraph/issues/157" class="external-link">#157</a> by fixing bug in <code>graph_ei_index()</code>
 </li>
-<li>Closed <a href="https://github.com/stocnet/migraph/issues/156" class="external-link">#156</a> and <a href="https://github.com/stocnet/migraph/issues/158" class="external-link">#158</a> by fixing bugs with <code><a href="../reference/tests.html">test_random()</a></code> (defunct <code>test_cug()</code>)</li>
+<li>Closed <a href="https://github.com/stocnet/migraph/issues/156" class="external-link">#156</a> and <a href="https://github.com/stocnet/migraph/issues/158" class="external-link">#158</a> by fixing bugs with <code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_random()</a></code> (defunct <code>test_cug()</code>)</li>
 </ul></div>
 <div class="section level3">
 <h3 id="visualisation-0-8-7">Visualisation<a class="anchor" aria-label="anchor" href="#visualisation-0-8-7"></a></h3>
@@ -2170,9 +2294,9 @@
 </li>
 <li>Closed <a href="https://github.com/stocnet/migraph/issues/97" class="external-link">#97</a> by adding test functions
 <ul><li>
-<code><a href="../reference/tests.html">test_random()</a></code> carries out a conditional uniform graph (CUG) test</li>
+<code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_random()</a></code> carries out a conditional uniform graph (CUG) test</li>
 <li>
-<code><a href="../reference/tests.html">test_permutation()</a></code> carries out a quadratic assignment procedure (QAP) test</li>
+<code><a href="https://stocnet.github.io/infernet/reference/test_measures.html" class="external-link">test_permutation()</a></code> carries out a quadratic assignment procedure (QAP) test</li>
 </ul></li>
 </ul></div>
 <div class="section level3">
@@ -2207,7 +2331,7 @@
 <div class="section level3">
 <h3 id="data-0-8-4">Data<a class="anchor" aria-label="anchor" href="#data-0-8-4"></a></h3>
 <ul><li>Added <code><a href="https://stocnet.github.io/manynet/reference/make_create.html" class="external-link">create_tree()</a></code> and <code><a href="https://stocnet.github.io/manynet/reference/make_create.html" class="external-link">create_lattice()</a></code>, and made <code><a href="https://stocnet.github.io/manynet/reference/make_create.html" class="external-link">create_star()</a></code> a bit faster for one-mode networks</li>
-<li>Added <code><a href="https://stocnet.github.io/manynet/reference/make_stochastic.html" class="external-link">generate_smallworld()</a></code> and <code><a href="https://stocnet.github.io/manynet/reference/make_stochastic.html" class="external-link">generate_scalefree()</a></code>, though only for one-mode networks currently</li>
+<li>Added <code><a href="https://stocnet.github.io/manynet/reference/make_groups.html" class="external-link">generate_smallworld()</a></code> and <code><a href="https://stocnet.github.io/manynet/reference/make_growth.html" class="external-link">generate_scalefree()</a></code>, though only for one-mode networks currently</li>
 </ul></div>
 <div class="section level3">
 <h3 id="measures-0-8-4">Measures<a class="anchor" aria-label="anchor" href="#measures-0-8-4"></a></h3>
@@ -2241,7 +2365,7 @@
 </ul></div>
 <div class="section level3">
 <h3 id="classes-0-8-3">Classes<a class="anchor" aria-label="anchor" href="#classes-0-8-3"></a></h3>
-<ul><li>Fixed <a href="https://github.com/stocnet/migraph/issues/122" class="external-link">#122</a> by retaining edge weights from igraph in <code><a href="https://stocnet.github.io/manynet/reference/coerce_list.html" class="external-link">as_matrix()</a></code> where available</li>
+<ul><li>Fixed <a href="https://github.com/stocnet/migraph/issues/122" class="external-link">#122</a> by retaining edge weights from igraph in <code><a href="https://stocnet.github.io/manynet/reference/coerce_matrix.html" class="external-link">as_matrix()</a></code> where available</li>
 </ul></div>
 <div class="section level3">
 <h3 id="measures-0-8-3">Measures<a class="anchor" aria-label="anchor" href="#measures-0-8-3"></a></h3>
@@ -2288,7 +2412,7 @@
 <h3 id="classes-0-8-2">Classes<a class="anchor" aria-label="anchor" href="#classes-0-8-2"></a></h3>
 <ul><li>Fixed bug where bipartite edge lists were not being recognised as a twomode network by <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_igraph()</a></code>
 </li>
-<li>Fixed bug where <code><a href="https://stocnet.github.io/manynet/reference/modif_plexity.html" class="external-link">to_uniplex()</a></code> was not returning a weighted graph</li>
+<li>Fixed bug where <code><a href="https://stocnet.github.io/manynet/reference/defunct.html" class="external-link">to_uniplex()</a></code> was not returning a weighted graph</li>
 </ul></div>
 <div class="section level3">
 <h3 id="models-0-8-2">Models<a class="anchor" aria-label="anchor" href="#models-0-8-2"></a></h3>
@@ -2343,8 +2467,8 @@
 <ul><li>Fixed coercion to <a href="https://r.igraph.org/" class="external-link">igraph</a> from data frames and updated read script</li>
 <li>Added <code>to_main_component()</code> to extract the main component of a network</li>
 <li>Added <code><a href="https://stocnet.github.io/manynet/reference/modif_levels.html" class="external-link">to_onemode()</a></code> for moving to multimodal igraph objects</li>
-<li>Added <code><a href="https://stocnet.github.io/manynet/reference/modif_plexity.html" class="external-link">to_uniplex()</a></code> method to delete edge types and their edges from multiplex networks</li>
-<li>Added <code><a href="https://stocnet.github.io/manynet/reference/modif_plexity.html" class="external-link">to_simplex()</a></code> method to delete loops from a network</li>
+<li>Added <code><a href="https://stocnet.github.io/manynet/reference/defunct.html" class="external-link">to_uniplex()</a></code> method to delete edge types and their edges from multiplex networks</li>
+<li>Added <code><a href="https://stocnet.github.io/manynet/reference/defunct.html" class="external-link">to_simplex()</a></code> method to delete loops from a network</li>
 <li>Added <code><a href="https://stocnet.github.io/manynet/reference/modif_labels.html" class="external-link">to_named()</a></code> method for randomly naming unlabeled networks</li>
 </ul></div>
 <div class="section level3">
@@ -2432,7 +2556,7 @@
 <ul><li>
 <p>Closed <a href="https://github.com/stocnet/migraph/issues/100" class="external-link">#100</a> by converting <code>as_</code> coercion functions to S3 methods</p>
 <ul><li>Added a little more readable documentation</li>
-<li>Fixed bug with <code><a href="https://stocnet.github.io/manynet/reference/coerce_list.html" class="external-link">as_matrix()</a></code> weighting</li>
+<li>Fixed bug with <code><a href="https://stocnet.github.io/manynet/reference/coerce_matrix.html" class="external-link">as_matrix()</a></code> weighting</li>
 <li>Fixed bug with <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_tidygraph()</a></code>
 </li>
 </ul></li>
@@ -2454,7 +2578,7 @@
 <div class="section level3">
 <h3 id="classes-0-6-6">Classes<a class="anchor" aria-label="anchor" href="#classes-0-6-6"></a></h3>
 <ul><li>
-<p>Fixed bug in <code><a href="https://stocnet.github.io/manynet/reference/coerce_list.html" class="external-link">as_matrix()</a></code> with frame matrix by dropping (rarely necessary) functionality</p>
+<p>Fixed bug in <code><a href="https://stocnet.github.io/manynet/reference/coerce_matrix.html" class="external-link">as_matrix()</a></code> with frame matrix by dropping (rarely necessary) functionality</p>
 <ul><li>Improved handling of weights column in three-column edgelists</li>
 <li>Improved documentation of <code>as_</code> functions</li>
 </ul></li>
@@ -2619,7 +2743,7 @@
 <h3 id="classes-0-5-0">Classes<a class="anchor" aria-label="anchor" href="#classes-0-5-0"></a></h3>
 <ul><li>Added functions for class conversion between migraph-consistent graph formats</li>
 <li>
-<code><a href="https://stocnet.github.io/manynet/reference/coerce_list.html" class="external-link">as_matrix()</a></code> function to coerce objects into an adjacency or incidence matrix class</li>
+<code><a href="https://stocnet.github.io/manynet/reference/coerce_matrix.html" class="external-link">as_matrix()</a></code> function to coerce objects into an adjacency or incidence matrix class</li>
 <li>
 <code><a href="https://stocnet.github.io/manynet/reference/coerce_graph.html" class="external-link">as_igraph()</a></code> function to coerce objects into an <a href="https://r.igraph.org/" class="external-link">igraph</a> graph class</li>
 <li>

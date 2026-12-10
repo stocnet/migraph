@@ -23,7 +23,7 @@ wherever possible and update your scripts accordingly."><meta property="og:image
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">migraph</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.7.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">2.0.0</span>
       </span>
     </div>
 
@@ -35,8 +35,68 @@ wherever possible and update your scripts accordingly."><meta property="og:image
   </a>
 </li>
 <li>
+  <a href="../articles/migraph.html">Get started</a>
+</li>
+<li>
   <a href="../reference/index.html">Function Overview</a>
 </li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Tutorials
+
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu"><li class="dropdown-header">manynet</li>
+    <li>
+      <a href="https://stocnet.github.io/manynet/articles/making-network-data.html" class="external-link">Making Network Data</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/manynet/articles/manipulating-network-data.html" class="external-link">Manipulating Network Data</a>
+    </li>
+    <li class="dropdown-header">autograph</li>
+    <li>
+      <a href="https://stocnet.github.io/autograph/articles/visualising-networks.html" class="external-link">Visualising Networks</a>
+    </li>
+    <li class="dropdown-header">netrics</li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/articles/centrality.html" class="external-link">Centrality</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/articles/community.html" class="external-link">Community</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/articles/position.html" class="external-link">Position</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/articles/topology.html" class="external-link">Topology</a>
+    </li>
+    <li class="dropdown-header">infernet</li>
+    <li>
+      <a href="https://stocnet.github.io/infernet/articles/diversity-and-regression.html" class="external-link">Diversity and Regression</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/infernet/articles/diffusion-and-learning.html" class="external-link">Diffusion and Learning</a>
+    </li>
+  </ul></li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Packages
+
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu"><li>
+      <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/autograph/" class="external-link">autograph</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/" class="external-link">netrics</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a>
+    </li>
+  </ul></li>
 <li>
   <a href="../news/index.html">News</a>
 </li>
@@ -77,23 +137,57 @@ wherever possible and update your scripts accordingly.</p>
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">test_gof</span><span class="op">(</span><span class="va">diff_model</span>, <span class="va">diff_models</span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">network_reg</span><span class="op">(</span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">net_regression</span><span class="op">(</span></span>
 <span>  <span class="va">formula</span>,</span>
 <span>  <span class="va">.data</span>,</span>
 <span>  method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"qap"</span>, <span class="st">"qapy"</span><span class="op">)</span>,</span>
 <span>  times <span class="op">=</span> <span class="fl">1000</span>,</span>
 <span>  strategy <span class="op">=</span> <span class="st">"sequential"</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">FALSE</span></span>
-<span><span class="op">)</span></span></code></pre></div>
+<span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">test_distribution</span><span class="op">(</span><span class="va">diff_model1</span>, <span class="va">diff_model2</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu">test_fit</span><span class="op">(</span><span class="va">diff_model</span>, <span class="va">diff_models</span><span class="op">)</span></span></code></pre></div>
     </div>
 
+    <div id="arguments">
+    <h2>Arguments</h2>
+
+
+<dl><dt id="arg-formula-data-times-strategy-verbose">formula, .data, times, strategy, verbose<a class="anchor" aria-label="anchor" href="#arg-formula-data-times-strategy-verbose"></a></dt>
+<dd><p>As in <code>{infernet}</code>'s functions,
+where <code>strategy</code> is a control and <code>verbose</code> is not used.</p></dd>
+
+
+<dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
+<dd><p><code>"qap"</code> or <code>"qapy"</code>.</p></dd>
+
+
+<dt id="arg-diff-model-diff-model-">diff_model1, diff_model2<a class="anchor" aria-label="anchor" href="#arg-diff-model-diff-model-"></a></dt>
+<dd><p>Two <code>diffs_model</code> objects.</p></dd>
+
+
+<dt id="arg-diff-model">diff_model<a class="anchor" aria-label="anchor" href="#arg-diff-model"></a></dt>
+<dd><p>A <code>diff_model</code> object, or a network with a diffusion.</p></dd>
+
+
+<dt id="arg-diff-models">diff_models<a class="anchor" aria-label="anchor" href="#arg-diff-models"></a></dt>
+<dd><p>A <code>diffs_model</code> object, from <code><a href="https://stocnet.github.io/infernet/reference/play_diffusions.html" class="external-link">play_diffusions()</a></code>.</p></dd>
+
+</dl></div>
     <div id="functions">
     <h2>Functions</h2>
 
-<ul><li><p><code>test_gof()</code>: Deprecated on 2024-06-16.</p></li>
-<li><p><code>network_reg()</code>: Deprecated on 2024-07-19.</p></li>
+<ul><li><p><code>net_regression()</code>: Deprecated on 2026-10-27.
+Calls <code><a href="https://stocnet.github.io/infernet/reference/estimate_mrqap.html" class="external-link">infernet::estimate_mrqap()</a></code>, with <code>method = "qap"</code> as
+<code>permute = "predictor"</code> and <code>method = "qapy"</code> as <code>permute = "outcome"</code>.
+It returns a <code>netreg</code> rather than a <code>netlm</code> or <code>netlogit</code>.</p></li>
+<li><p><code>test_distribution()</code>: Deprecated on 2026-10-27.
+Calls <code><a href="https://stocnet.github.io/infernet/reference/test_fit.html" class="external-link">infernet::test_distributions()</a></code>, which compares two <code>diffs_model</code>
+objects from <code><a href="https://stocnet.github.io/infernet/reference/play_diffusions.html" class="external-link">play_diffusions()</a></code> rather than two single diffusions.</p></li>
+<li><p><code>test_fit()</code>: Deprecated on 2026-10-27.
+Calls <code><a href="https://stocnet.github.io/infernet/reference/test_fit.html" class="external-link">infernet::test_gof()</a></code>, with the simulations first.</p></li>
 </ul></div>
 
   </div>

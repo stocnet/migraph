@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">migraph</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">1.7.2</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="Released version">2.0.0</span>
       </span>
     </div>
 
@@ -29,8 +29,68 @@
   </a>
 </li>
 <li>
+  <a href="../articles/migraph.html">Get started</a>
+</li>
+<li>
   <a href="../reference/index.html">Function Overview</a>
 </li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Tutorials
+
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu"><li class="dropdown-header">manynet</li>
+    <li>
+      <a href="https://stocnet.github.io/manynet/articles/making-network-data.html" class="external-link">Making Network Data</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/manynet/articles/manipulating-network-data.html" class="external-link">Manipulating Network Data</a>
+    </li>
+    <li class="dropdown-header">autograph</li>
+    <li>
+      <a href="https://stocnet.github.io/autograph/articles/visualising-networks.html" class="external-link">Visualising Networks</a>
+    </li>
+    <li class="dropdown-header">netrics</li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/articles/centrality.html" class="external-link">Centrality</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/articles/community.html" class="external-link">Community</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/articles/position.html" class="external-link">Position</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/articles/topology.html" class="external-link">Topology</a>
+    </li>
+    <li class="dropdown-header">infernet</li>
+    <li>
+      <a href="https://stocnet.github.io/infernet/articles/diversity-and-regression.html" class="external-link">Diversity and Regression</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/infernet/articles/diffusion-and-learning.html" class="external-link">Diffusion and Learning</a>
+    </li>
+  </ul></li>
+<li class="dropdown">
+  <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+    Packages
+
+    <span class="caret"></span>
+  </a>
+  <ul class="dropdown-menu" role="menu"><li>
+      <a href="https://stocnet.github.io/manynet/" class="external-link">manynet</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/autograph/" class="external-link">autograph</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/netrics/" class="external-link">netrics</a>
+    </li>
+    <li>
+      <a href="https://stocnet.github.io/infernet/" class="external-link">infernet</a>
+    </li>
+  </ul></li>
 <li>
   <a href="../news/index.html">News</a>
 </li>
@@ -59,55 +119,27 @@
     </div>
 
     <table class="ref-index"><colgroup><col class="alias"><col class="title"></colgroup><tbody><tr><th colspan="2">
-          <h2 id="parallelism">Parallelism <a href="#parallelism" class="anchor" aria-hidden="true"></a></h2>
-          <p class="section-desc"></p><p>Functions for measuring over many elements:</p>
+          <h2 id="learning">Learning <a href="#learning" class="anchor" aria-hidden="true"></a></h2>
+          <p class="section-desc"></p><p>Functions for running tutorials from all the stocnet packages, and for extracting their code.</p>
         </th>
       </tr></tbody><tbody><tr><td>
-          <p><code><a href="measure_over.html">over_membership()</a></code> <code><a href="measure_over.html">over_waves()</a></code> <code><a href="measure_over.html">over_time()</a></code> </p>
-        </td>
-        <td><p>Helper functions for measuring over splits of networks</p></td>
-      </tr></tbody><tbody><tr><th colspan="2">
-          <h2 id="simulating">Simulating <a href="#simulating" class="anchor" aria-hidden="true"></a></h2>
-          <p class="section-desc"></p><p>Functions for simulating multiple processes:</p>
-        </th>
-      </tr></tbody><tbody><tr><td>
-          <p><code><a href="make_play.html">play_diffusions()</a></code> </p>
-        </td>
-        <td><p>Simulating multiple diffusion processes</p></td>
-      </tr></tbody><tbody><tr><th colspan="2">
-          <h2 id="modelling">Modelling <a href="#modelling" class="anchor" aria-hidden="true"></a></h2>
-          <p class="section-desc"></p><p>Functions for testing and regressing networks:</p>
-        </th>
-      </tr></tbody><tbody><tr><td>
-          <p><code><a href="test_distributions.html">test_distribution()</a></code> <code><a href="test_distributions.html">test_fit()</a></code> </p>
-        </td>
-        <td><p>Tests of network distributions</p></td>
-      </tr><tr><td>
-          <p><code><a href="tests.html">test_random()</a></code> <code><a href="tests.html">test_configuration()</a></code> <code><a href="tests.html">test_permutation()</a></code> </p>
-        </td>
-        <td><p>Tests of network measures</p></td>
-      </tr><tr><td>
-          <p><code><a href="regression.html">net_regression()</a></code> </p>
-        </td>
-        <td><p>Linear and logistic regression for network data</p></td>
-      </tr><tr><td>
-          <p><code><a href="predict.html">predict(<i>&lt;netlm&gt;</i>)</a></code> <code><a href="predict.html">predict(<i>&lt;netlogit&gt;</i>)</a></code> </p>
-        </td>
-        <td><p>Predict methods for network regression</p></td>
-      </tr></tbody><tbody><tr><th colspan="2">
-          <h2 id="practicing">Practicing <a href="#practicing" class="anchor" aria-hidden="true"></a></h2>
-          <p class="section-desc"></p>
-        </th>
-      </tr></tbody><tbody><tr><th colspan="2">
-          <h3 id="learning">Learning <a href="#learning" class="anchor" aria-hidden="true"></a></h3>
-          <p class="section-desc"></p><p>Functions for loading and extracting code from tutorials.</p>
-        </th>
-      </tr></tbody><tbody><tr><td>
-          <p><code><a href="tutorials.html">run_tute()</a></code> <code><a href="tutorials.html">extract_tute()</a></code> </p>
+          <p><code><a href="tutorials.html">run_tute()</a></code> <code><a href="tutorials.html">extract_tute()</a></code> <code><a href="tutorials.html">search_tute()</a></code> </p>
         </td>
         <td><p>Open and extract code from tutorials</p></td>
       </tr></tbody><tbody><tr><th colspan="2">
-          <h3 id="data">Data <a href="#data" class="anchor" aria-hidden="true"></a></h3>
+          <h2 id="keeping-current">Keeping current <a href="#keeping-current" class="anchor" aria-hidden="true"></a></h2>
+          <p class="section-desc"></p><p>Functions for checking and installing the newest versions of the stocnet packages.</p>
+        </th>
+      </tr></tbody><tbody><tr><td>
+          <p><code><a href="table_versions.html">table_versions()</a></code> </p>
+        </td>
+        <td><p>Table the versions of the stocnet packages</p></td>
+      </tr><tr><td>
+          <p><code><a href="update_versions.html">update_versions()</a></code> </p>
+        </td>
+        <td><p>Update the versions of the stocnet packages</p></td>
+      </tr></tbody><tbody><tr><th colspan="2">
+          <h2 id="data">Data <a href="#data" class="anchor" aria-hidden="true"></a></h2>
           <p class="section-desc"></p><p>The package contains multimodal, multilevel, and multiplex network data, used in the book <em>Multimodal Political Networks</em> (prefixed with <code>mpn_</code>).</p>
         </th>
       </tr></tbody><tbody><tr><td>
@@ -150,6 +182,14 @@
           <p><code><a href="mpn_senate112.html">mpn_senate_dem</a></code> <code><a href="mpn_senate112.html">mpn_senate_rep</a></code> <code><a href="mpn_senate112.html">mpn_senate_over</a></code> </p>
         </td>
         <td><p>Two-mode 112th Congress Senate Voting (Knoke et al. 2021)</p></td>
+      </tr></tbody><tbody><tr><th colspan="2">
+          <h2 id="other">Other <a href="#other" class="anchor" aria-hidden="true"></a></h2>
+          <p class="section-desc"></p><p>Functions for measuring over many elements:</p>
+        </th>
+      </tr></tbody><tbody><tr><td>
+          <p><code><a href="measure_over.html">over_membership()</a></code> <code><a href="measure_over.html">over_waves()</a></code> <code><a href="measure_over.html">over_time()</a></code> </p>
+        </td>
+        <td><p>Helper functions for measuring over splits of networks</p></td>
       </tr></tbody></table></div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
